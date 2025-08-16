@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,400;0,700;1,200&family=Unbounded:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='css/bootstrap-icons.css') }}" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='css/tooplate-kool-form-pack.css') }}" rel="stylesheet" />
+    <style>
+         .site-header .container .col-lg-12.col-12.d-flex.align-items-center {
+                border: 1px solid white;
+                border-radius: var(--border-radius-medium);
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+                padding: 10px 25px;
+                transition: all 0.3s;
+                 margin-top: -14px;
+            }
+           .site-header .container .col-lg-12.col-12.d-flex.align-items-center:hover {
+                 box-shadow: 0 0 15px rgba(255, 255, 255, 0.6), 0 0 5px #F2CC8F;
+                }
+           .custom-btn-lg1 {
+            padding: 12px 100px;
+            font-size: 1.2rem;
+            }
+          .custom-btn-lg2 {
+             padding: 12px 142px;
+             font-size: 1.2rem;
+             }
+
+           .custom-btn-lg3 {
+                 padding: 12px 134px;
+                font-size: 1.2rem;
+            }
+
+            .button-stack {
+                display: flex;
+                 flex-direction: column;
+                align-items: center;
+            }
+          .button-stack ul{
+              padding: 0;
+          }
+         .button-stack p{
+             margin: 5px 0px;
+            padding: 0px;
+            display: flex;
+            justify-content: center;
+         }
+       .button-stack .custom-btn {
+             min-width: 150px;
+       }
+
+        .button-stack ul li {
+          list-style: none;
+         }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header class="site-header">
+            <div class="container">
+                <div class="row justify-content-between">
+                    <div class="col-lg-12 col-12 d-flex align-items-center">
+                        <a class="site-header-text d-flex justify-content-center align-items-center me-auto"
+                            href="index.html">
+                            <i class="bi-box"></i>
+                            <span> Dashboard </span>
+                        </a>
+                        
+                        <div>
+                           <span class="text-white me-4 d-none d-lg-block">{{ email }}</span>
+                       </div>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasMenu"
+            aria-labelledby="offcanvasMenuLabel">
+            <div class="offcanvas-header">
+                <button type="button" class="btn-close ms-auto" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column justify-content-center align-items-center"></div>
+        </div>
+
+        <section class="hero-section d-flex justify-content-center align-items-center">
+            <div class="container">
+                <h2 class="hero-title text-center mb-4 pb-2">
+                    Welcome, {{ username }}!
+                </h2>
+                <div class="d-flex justify-content-center button-stack">
+                     <ul >
+                        <li class="mx-2"><a class="custom-btn custom-border-btn btn custom-btn-lg1"
+                            href="{{ url_for('decoy_send_message') }}">Send
+                                Message</a></li>
+                        <li class="mx-2"><a class="custom-btn custom-border-btn btn custom-btn-lg2"
+                            href="{{ url_for('decoy_page') }}">Inbox</a>
+                        </li>
+                       <li class="mx-2"><a class="custom-btn custom-border-btn btn custom-btn-lg3"
+                           href="{{ url_for('logout') }}">Logout</a>
+                       </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="video-wrap">
+                <video autoplay="" loop="" muted="" class="custom-video" poster="">
+                    <source src="{{ url_for('static', filename='videos/video.mp4') }}" type="video/mp4" />
+
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/countdown.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/init.js') }}"></script>
+</body>
+
+</html>
